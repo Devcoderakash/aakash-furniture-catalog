@@ -19,10 +19,12 @@ const PORT = process.env.PORT || 5001;
 
 // Middlewares
 app.use(helmet());
-app.use(cors({
-  origin: true, // Allow all origins during dev
-  credentials: true
-}));
+app.use(
+  cors({
+    origin: true, // Allow all origins during dev
+    credentials: true,
+  }),
+);
 app.use(express.json());
 app.use(cookieParser());
 

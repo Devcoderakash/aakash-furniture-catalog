@@ -1,10 +1,4 @@
-import {
-  createFileRoute,
-  Outlet,
-  redirect,
-  useRouter,
-  Link,
-} from "@tanstack/react-router";
+import { createFileRoute, Outlet, redirect, useRouter, Link } from "@tanstack/react-router";
 import {
   LogOut,
   LayoutDashboard,
@@ -17,11 +11,11 @@ import {
   Phone,
   User,
   Menu,
-  Bell,
   MapPin,
   X,
+  ExternalLink,
 } from "lucide-react";
-import { api } from "@/lib/api";
+import { checkAuth, logoutAdmin } from "@/server-fns/auth";
 import { useState } from "react";
 
 export const Route = createFileRoute("/admin")({
@@ -104,18 +98,18 @@ function AdminLayout() {
       >
         {/* Logo */}
         <div className="flex items-center gap-3 px-5 pt-6 pb-4">
-          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-600 to-amber-800 flex items-center justify-center">
-            <Package className="w-5 h-5 text-white" />
+          <div className="w-9 h-9 rounded-lg bg-stone-800 text-[#d4af37] flex items-center justify-center font-display font-bold text-sm shadow-sm ring-1 ring-stone-700/60">
+            AF
           </div>
           <div>
             <h1
-              className="text-base font-bold text-white tracking-wide"
+              className="text-base font-bold text-white tracking-tight"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Aakash
+              Aakash Furniture
             </h1>
-            <p className="text-[10px] font-semibold tracking-[0.2em] text-amber-500/90 uppercase -mt-0.5">
-              FURNITURE
+            <p className="text-[10px] font-semibold tracking-[0.18em] text-amber-400 uppercase -mt-0.5">
+              Admin Portal
             </p>
           </div>
           {/* Close button on mobile */}
@@ -165,14 +159,15 @@ function AdminLayout() {
                     );
                   }
 
+                  const targetTo = (item as { to?: string }).to || "/admin";
                   const active = isActive(
-                    item.to,
-                    (item as Record<string, unknown>).exact as boolean || false,
+                    targetTo,
+                    ((item as Record<string, unknown>).exact as boolean) || false,
                   );
                   return (
                     <Link
                       key={item.label}
-                      to={item.to}
+                      to={targetTo}
                       className={`admin-sidebar-link ${active ? "active" : ""}`}
                       onClick={() => setSidebarOpen(false)}
                     >
@@ -216,29 +211,35 @@ function AdminLayout() {
       {/* Main area */}
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Top Bar */}
-        <header className="h-16 border-b border-border bg-white flex items-center justify-between px-4 lg:px-8 flex-shrink-0">
+        <header className="h-16 border-b border-border bg-card flex items-center justify-between px-4 lg:px-8 flex-shrink-0">
           <button
-            className="lg:hidden p-2 rounded-md hover:bg-muted"
+            className="lg:hidden p-2 rounded-lg hover:bg-muted text-foreground"
             onClick={() => setSidebarOpen(true)}
+            aria-label="Open navigation menu"
           >
             <Menu className="w-5 h-5" />
           </button>
           <div className="lg:hidden" /> {/* Spacer on mobile */}
-          <div className="flex items-center gap-4 ml-auto">
-            {/* Notification bell */}
-            <button className="relative p-2 rounded-full hover:bg-muted transition-colors">
-              <Bell className="w-5 h-5 text-muted-foreground" />
-              <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full" />
-            </button>
+          <div className="flex items-center gap-3 sm:gap-4 ml-auto">
+            <a
+              href="http://localhost:5174"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground hover:border-secondary hover:text-secondary transition-colors"
+              title="Open public catalog in new tab"
+            >
+              <span>View Catalog</span>
+              <ExternalLink className="w-3 h-3 text-secondary" />
+            </a>
 
             {/* User */}
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-white text-sm font-bold">
+            <div className="flex items-center gap-2.5 pl-2 border-l border-border">
+              <div className="w-8 h-8 rounded-full bg-stone-900 text-[#d4af37] flex items-center justify-center text-xs font-bold font-mono shadow-xs">
                 RL
               </div>
               <div className="hidden sm:block">
-                <p className="text-sm font-semibold text-foreground leading-none">Rakesh Lodhi</p>
-                <p className="text-xs text-muted-foreground mt-0.5">Admin</p>
+                <p className="text-xs font-bold text-foreground leading-none">Rakesh Lodhi</p>
+                <p className="text-[10px] text-muted-foreground mt-0.5">Showroom Admin</p>
               </div>
             </div>
           </div>
@@ -252,7 +253,7 @@ function AdminLayout() {
 
           {/* Footer */}
           <div className="admin-footer">
-            <span>© 2018–2024 Aakash Furniture. All rights reserved.</span>
+            <span>© {new Date().getFullYear()} Aakash Furniture. Showroom Administration.</span>
             <span>Shop No. 2 & 3, Near SBI Bank, Kolar Road, Bhopal, Madhya Pradesh</span>
           </div>
         </main>

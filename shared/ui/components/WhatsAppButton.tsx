@@ -25,19 +25,19 @@ export function WhatsAppButton({
   size = "md",
 }: Props) {
   const sizes = {
-    sm: "px-4 py-2 text-sm",
-    md: "px-5 py-3 text-sm",
-    lg: "px-6 py-4 text-base",
+    sm: "px-3.5 py-2 text-xs",
+    md: "px-5 py-2.5 text-sm",
+    lg: "px-6 py-3.5 text-base",
   };
   return (
     <a
       href={buildWhatsAppUrl(productCode, productName)}
       target="_blank"
       rel="noreferrer"
-      className={`inline-flex items-center justify-center gap-2 rounded-md bg-whatsapp font-medium text-whatsapp-foreground shadow-sm transition-opacity hover:opacity-90 ${sizes[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-xl bg-whatsapp font-medium text-whatsapp-foreground shadow-xs transition-all hover:opacity-95 hover:shadow-sm active:scale-[0.99] ${sizes[size]} ${className}`}
     >
-      <MessageCircle className="h-5 w-5" />
-      {label ?? "Enquire on WhatsApp"}
+      <MessageCircle className="h-4.5 w-4.5 shrink-0" />
+      <span>{label ?? "Enquire on WhatsApp"}</span>
     </a>
   );
 }

@@ -1,5 +1,5 @@
 export type Product = {
-  id: number;
+  id: number | string;
   productName: string;
   productCode: string;
   category: string;
@@ -8,6 +8,7 @@ export type Product = {
   thumbnailImage?: string;
   imageCount?: number;
   colors?: string[];
+  createdAt?: string;
 };
 
 export const CATEGORIES = [

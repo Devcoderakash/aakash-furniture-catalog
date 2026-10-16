@@ -9,7 +9,7 @@ const router = Router();
 router.get("/", async (req, res) => {
   try {
     const categories = await Category.find({}).sort({ createdAt: -1 }).lean();
-    
+
     const mapped = await Promise.all(
       categories.map(async (c) => {
         const productCount = (await Product.countDocuments({ categoryId: c.categoryName })) || 0;
@@ -20,7 +20,7 @@ router.get("/", async (req, res) => {
           productCount,
           createdAt: c.createdAt ? new Date(c.createdAt).toISOString() : new Date().toISOString(),
         };
-      })
+      }),
     );
 
     res.json(mapped);
@@ -36,8 +36,12 @@ router.post("/", requireAuth, async (req, res) => {
     const { name, image } = req.body;
     const newCategory = new Category({ categoryName: name, categoryImage: image });
     const category = await newCategory.save();
-    
-    res.json({ id: category._id.toString(), name: category.categoryName, image: category.categoryImage });
+
+    res.json({
+      id: category._id.toString(),
+      name: category.categoryName,
+      image: category.categoryImage,
+    });
   } catch (err) {
     console.error("POST /categories error:", err);
     res.status(500).json({ error: "Failed to create category" });
@@ -57,7 +61,11 @@ router.put("/:id", requireAuth, async (req, res) => {
     category.categoryImage = image;
     await category.save();
 
-    res.json({ id: category._id.toString(), name: category.categoryName, image: category.categoryImage });
+    res.json({
+      id: category._id.toString(),
+      name: category.categoryName,
+      image: category.categoryImage,
+    });
   } catch (err) {
     console.error("PUT /categories/:id error:", err);
     res.status(500).json({ error: "Failed to update category" });

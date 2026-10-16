@@ -11,7 +11,7 @@ export function requireAuth(req: Request, res: Response, next: NextFunction) {
 
   try {
     const decoded = jwt.verify(token, JWT_SECRET);
-    (req as any).user = decoded;
+    (req as Request & { user?: unknown }).user = decoded;
     next();
   } catch (err) {
     return res.status(401).json({ error: "Unauthorized" });

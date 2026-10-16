@@ -4,7 +4,6 @@ import {
   Grid,
   ImageIcon,
   Phone,
-  TrendingUp,
   PlusCircle,
   FolderPlus,
   Upload,
@@ -48,14 +47,9 @@ function DashboardOverview() {
 
   // Products added this month
   const now = new Date();
-  const thisMonth = products.filter((p: { createdAt: string }) => {
+  const thisMonth = products.filter((p) => {
+    if (!p.createdAt) return false;
     const d = new Date(p.createdAt);
-    return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
-  });
-
-  const categoriesThisMonth = categories.filter((c: { createdAt?: string }) => {
-    if (!c.createdAt) return false;
-    const d = new Date(c.createdAt);
     return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
   });
 
@@ -77,28 +71,28 @@ function DashboardOverview() {
         <StatCard
           label="Total Products"
           value={products.length}
-          trend={`${thisMonth.length} this month`}
-          iconClass="stat-icon-blue"
+          trend={`${thisMonth.length} added this month`}
+          iconClass="stat-icon-amber"
           icon={<Package className="w-5 h-5" />}
         />
         <StatCard
           label="Total Categories"
           value={categories.length}
-          trend={`${categoriesThisMonth.length} this month`}
-          iconClass="stat-icon-green"
+          trend={`${categories.length} live categories`}
+          iconClass="stat-icon-blue"
           icon={<Grid className="w-5 h-5" />}
         />
         <StatCard
-          label="Total Images"
+          label="Catalog Images"
           value={totalImages}
-          trend={`${totalImages} uploaded`}
-          iconClass="stat-icon-purple"
+          trend={`${totalImages} media assets`}
+          iconClass="stat-icon-green"
           icon={<ImageIcon className="w-5 h-5" />}
         />
         <StatCard
-          label="WhatsApp Leads"
+          label="Customer Inquiries"
           value={0}
-          trend="Coming soon"
+          trend="WhatsApp direct"
           iconClass="stat-icon-orange"
           icon={<Phone className="w-5 h-5" />}
         />
@@ -168,55 +162,48 @@ function DashboardOverview() {
             </h2>
             <Link
               to="/admin/products"
-              className="text-xs font-semibold text-blue-600 hover:text-blue-700 bg-blue-50 px-3 py-1.5 rounded-md transition-colors"
+              className="text-xs font-semibold text-secondary hover:text-amber-800 bg-secondary/10 px-3 py-1.5 rounded-lg transition-colors"
             >
               View All
             </Link>
           </div>
           <div className="space-y-4">
-            {recentProducts.map(
-              (p: {
-                id: string;
-                images: string[];
-                thumbnailImage?: string;
-                productName: string;
-                productCode: string;
-                createdAt: string;
-              }) => {
-                const thumb = p.thumbnailImage || (p.images?.length ? p.images[0] : "");
-                return (
-                  <div key={p.id} className="flex items-center gap-3">
-                    {thumb ? (
-                      <img
-                        src={thumb}
-                        alt=""
-                        className="w-12 h-12 rounded-lg object-cover flex-shrink-0"
-                      />
-                    ) : (
-                      <div className="w-12 h-12 rounded-lg bg-muted flex items-center justify-center text-xs text-muted-foreground flex-shrink-0">
-                        No Img
-                      </div>
-                    )}
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-semibold text-foreground truncate">
-                        {p.productName}
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        {p.productCode} ·{" "}
-                        {new Date(p.createdAt).toLocaleDateString("en-IN", {
-                          day: "numeric",
-                          month: "short",
-                          year: "numeric",
-                        })}
-                      </p>
+            {recentProducts.map((p) => {
+              const thumb = p.thumbnailImage || (p.images?.length ? p.images[0] : "");
+              const createdDate = p.createdAt
+                ? new Date(p.createdAt).toLocaleDateString("en-IN", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric",
+                  })
+                : "Catalog";
+              return (
+                <div key={p.id} className="flex items-center gap-3">
+                  {thumb ? (
+                    <img
+                      src={thumb}
+                      alt=""
+                      className="w-12 h-12 rounded-lg object-cover flex-shrink-0 border border-border/80"
+                    />
+                  ) : (
+                    <div className="w-12 h-12 rounded-lg bg-muted flex items-center justify-center text-xs text-muted-foreground flex-shrink-0 border border-border/80">
+                      No Img
                     </div>
-                    <span className="text-xs font-medium text-green-600 bg-green-50 px-2 py-1 rounded-md flex-shrink-0">
-                      Published
-                    </span>
+                  )}
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-semibold text-foreground truncate">
+                      {p.productName}
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      {p.productCode} · {createdDate}
+                    </p>
                   </div>
-                );
-              },
-            )}
+                  <span className="text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200/50 px-2 py-0.5 rounded-md flex-shrink-0">
+                    Catalog Active
+                  </span>
+                </div>
+              );
+            })}
             {recentProducts.length === 0 && (
               <p className="text-sm text-muted-foreground text-center py-8">
                 No products yet. Add your first product!
@@ -232,71 +219,56 @@ function DashboardOverview() {
           className="text-lg font-semibold text-foreground mb-4"
           style={{ fontFamily: "var(--font-display)" }}
         >
-          Quick Actions
+          Management Actions
         </h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
           <Link to="/admin/products" className="quick-action-card">
-            <div
-              className="stat-icon stat-icon-blue flex-shrink-0"
-              style={{ width: "2.25rem", height: "2.25rem" }}
-            >
+            <div className="stat-icon stat-icon-amber flex-shrink-0">
               <PlusCircle className="w-4 h-4" />
             </div>
             <div>
-              <p className="text-sm font-semibold text-blue-600">Add New Product</p>
-              <p className="text-xs text-muted-foreground mt-0.5">Add a new furniture product</p>
+              <p className="text-sm font-semibold text-foreground">Add Product</p>
+              <p className="text-xs text-muted-foreground mt-0.5">New catalog piece</p>
             </div>
           </Link>
 
           <Link to="/admin/categories" className="quick-action-card">
-            <div
-              className="stat-icon stat-icon-green flex-shrink-0"
-              style={{ width: "2.25rem", height: "2.25rem" }}
-            >
+            <div className="stat-icon stat-icon-blue flex-shrink-0">
               <FolderPlus className="w-4 h-4" />
             </div>
             <div>
-              <p className="text-sm font-semibold text-green-600">Add Category</p>
-              <p className="text-xs text-muted-foreground mt-0.5">Create a new category</p>
+              <p className="text-sm font-semibold text-foreground">Add Category</p>
+              <p className="text-xs text-muted-foreground mt-0.5">Create room category</p>
             </div>
           </Link>
 
           <Link to="/admin/products" className="quick-action-card">
-            <div
-              className="stat-icon stat-icon-purple flex-shrink-0"
-              style={{ width: "2.25rem", height: "2.25rem" }}
-            >
+            <div className="stat-icon stat-icon-green flex-shrink-0">
               <Upload className="w-4 h-4" />
             </div>
             <div>
-              <p className="text-sm font-semibold text-purple-600">Upload Images</p>
-              <p className="text-xs text-muted-foreground mt-0.5">Upload product images</p>
+              <p className="text-sm font-semibold text-foreground">Upload Media</p>
+              <p className="text-xs text-muted-foreground mt-0.5">Drive image sync</p>
             </div>
           </Link>
 
           <div className="quick-action-card opacity-60 cursor-not-allowed">
-            <div
-              className="stat-icon stat-icon-orange flex-shrink-0"
-              style={{ width: "2.25rem", height: "2.25rem" }}
-            >
+            <div className="stat-icon stat-icon-orange flex-shrink-0">
               <MessageCircle className="w-4 h-4" />
             </div>
             <div>
-              <p className="text-sm font-semibold text-orange-600">View Enquiries</p>
-              <p className="text-xs text-muted-foreground mt-0.5">Check WhatsApp leads</p>
+              <p className="text-sm font-semibold text-foreground">WhatsApp CRM</p>
+              <p className="text-xs text-muted-foreground mt-0.5">Direct client chats</p>
             </div>
           </div>
 
           <div className="quick-action-card opacity-60 cursor-not-allowed">
-            <div
-              className="stat-icon stat-icon-blue flex-shrink-0"
-              style={{ width: "2.25rem", height: "2.25rem" }}
-            >
+            <div className="stat-icon stat-icon-amber flex-shrink-0">
               <BarChart3 className="w-4 h-4" />
             </div>
             <div>
-              <p className="text-sm font-semibold text-blue-600">Reports</p>
-              <p className="text-xs text-muted-foreground mt-0.5">View business reports</p>
+              <p className="text-sm font-semibold text-foreground">Analytics</p>
+              <p className="text-xs text-muted-foreground mt-0.5">Inquiry statistics</p>
             </div>
           </div>
         </div>
@@ -320,16 +292,13 @@ function StatCard({
   icon: React.ReactNode;
 }) {
   return (
-    <div className="bg-card rounded-xl border border-border p-5 shadow-sm">
-      <div className="flex items-start gap-4">
+    <div className="bg-card rounded-xl border border-border p-5 shadow-xs">
+      <div className="flex items-start gap-3.5">
         <div className={`stat-icon ${iconClass}`}>{icon}</div>
         <div>
           <p className="text-xs text-muted-foreground font-medium">{label}</p>
-          <p className="text-2xl lg:text-3xl font-bold text-foreground mt-1">{value}</p>
-          <div className="flex items-center gap-1 mt-1.5">
-            <TrendingUp className="w-3 h-3 text-green-500" />
-            <span className="text-[11px] text-green-600 font-medium">{trend}</span>
-          </div>
+          <p className="text-2xl font-bold text-foreground mt-0.5">{value}</p>
+          <p className="text-[11px] text-muted-foreground/90 font-medium mt-1">{trend}</p>
         </div>
       </div>
     </div>
@@ -337,10 +306,9 @@ function StatCard({
 }
 
 /* ──── Chart Data Builder ──── */
-function buildChartData(products: { createdAt: string }[]) {
+function buildChartData(products: { createdAt?: string }[]) {
   const now = new Date();
   const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
-
 
   // Initialize all days
   const dayMap: Record<string, number> = {};
@@ -352,6 +320,7 @@ function buildChartData(products: { createdAt: string }[]) {
 
   // Count products per day
   for (const p of products) {
+    if (!p.createdAt) continue;
     const d = new Date(p.createdAt);
     if (d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear()) {
       const key = `${d.getDate()} ${d.toLocaleDateString("en-US", { month: "short" })}`;

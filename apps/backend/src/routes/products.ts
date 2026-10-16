@@ -2,7 +2,12 @@ import { Router } from "express";
 import multer from "multer";
 import { Product } from "../models/Product";
 import { requireAuth } from "../middlewares/auth";
-import { getOrCreateFolder, uploadFileToDrive, deleteFileFromDrive, extractFileIdFromUrl } from "../services/drive";
+import {
+  getOrCreateFolder,
+  uploadFileToDrive,
+  deleteFileFromDrive,
+  extractFileIdFromUrl,
+} from "../services/drive";
 
 const router = Router();
 const upload = multer({ storage: multer.memoryStorage() });
@@ -17,9 +22,9 @@ router.get("/", async (req, res) => {
     if (search) query.$text = { $search: search as string };
 
     const q = Product.find(query).sort({ createdAt: -1 }).lean();
-    
+
     if (skip) q.skip(parseInt(skip as string, 10));
-    
+
     const parsedLimit = limit ? parseInt(limit as string, 10) : 1000;
     q.limit(Math.min(parsedLimit, 1000));
 
@@ -134,7 +139,12 @@ router.post("/upload-image", requireAuth, upload.single("file"), async (req, res
     const rootFolderId = await getOrCreateFolder("Aakash_Furniture_Images");
     const productFolderId = await getOrCreateFolder(categoryName, rootFolderId);
 
-    const publicUrl = await uploadFileToDrive(file.buffer, file.mimetype, file.originalname, productFolderId);
+    const publicUrl = await uploadFileToDrive(
+      file.buffer,
+      file.mimetype,
+      file.originalname,
+      productFolderId,
+    );
 
     res.json({ success: true, url: publicUrl });
   } catch (err) {

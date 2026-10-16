@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Phone, MapPin, CheckCircle, ExternalLink } from "lucide-react";
+import { ArrowRight, Phone, MapPin, ExternalLink } from "lucide-react";
 import heroImg from "@/assets/hero.jpg";
-import { BRAND } from "@/data/products";
+import { BRAND, type Product } from "@/data/products";
 import { CategoryCard } from "@/components/CategoryCard";
 import { ProductCard } from "@/components/ProductCard";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
@@ -44,64 +44,115 @@ function Home() {
   return (
     <div>
       {/* Hero */}
-      <section className="border-b border-border">
+      <section className="relative border-b border-border bg-gradient-to-b from-stone-100/50 via-background to-background">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-2 md:items-center md:py-20">
           <div>
-            <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground">
-              Since {BRAND.established} · Bhopal
-            </p>
-            <h1 className="mt-3 font-display text-4xl font-semibold leading-tight text-primary md:text-5xl">
+            <div className="inline-flex items-center gap-2 rounded-full border border-secondary/30 bg-secondary/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-secondary mb-4">
+              <span>✦ Handcrafted in Bhopal Since {BRAND.established}</span>
+            </div>
+            <h1 className="font-display text-4xl font-bold leading-[1.15] text-primary sm:text-5xl lg:text-[3.25rem]">
               {BRAND.tagline}
             </h1>
-            <p className="mt-4 max-w-md text-base text-muted-foreground">
-              Explore our handpicked collection of sofas, beds, dining sets and more — crafted for
-              comfort and built to last.
+            <p className="mt-5 max-w-lg text-base sm:text-lg text-muted-foreground leading-relaxed">
+              Explore Bhopal's trusted collection of solid wood sofas, luxury beds, dining sets, and
+              custom wardrobes — built for enduring comfort and everyday living.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Link
                 to="/products"
-                className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:bg-stone-800 hover:shadow"
               >
-                Browse Products <ArrowRight className="h-4 w-4" />
+                Browse Full Catalog <ArrowRight className="h-4 w-4" />
               </Link>
-              <WhatsAppButton label="Chat with us" />
+              <WhatsAppButton label="Enquire on WhatsApp" size="lg" />
+            </div>
+
+            <div className="mt-8 pt-6 border-t border-border/80 flex flex-wrap items-center gap-6 text-xs text-muted-foreground">
+              <span className="flex items-center gap-1.5 font-medium text-foreground">
+                <span className="h-2 w-2 rounded-full bg-emerald-500" /> Showroom Open Everyday
+              </span>
+              <span>·</span>
+              <span>Kolar Road, Bhopal</span>
+              <span>·</span>
+              <span>Custom Sizing Available</span>
             </div>
           </div>
-          <div className="overflow-hidden rounded-lg border border-border">
-            <img
-              src={heroImg}
-              alt="Aakash Furniture showroom"
-              width={1600}
-              height={1024}
-              className="h-full w-full object-cover"
-            />
+
+          <div className="relative">
+            <div className="overflow-hidden rounded-2xl border border-border bg-muted shadow-md">
+              <img
+                src={heroImg}
+                alt="Aakash Furniture Bhopal Showroom"
+                width={1600}
+                height={1024}
+                className="h-full w-full object-cover transition-transform duration-700 hover:scale-102"
+              />
+            </div>
+            <div className="absolute -bottom-4 -left-4 sm:bottom-4 sm:left-4 rounded-xl border border-border bg-background/95 backdrop-blur-md p-3.5 shadow-lg hidden sm:flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-secondary/15 flex items-center justify-center text-secondary font-bold text-sm">
+                6+
+              </div>
+              <div>
+                <p className="text-xs font-bold text-foreground">Years in Bhopal</p>
+                <p className="text-[11px] text-muted-foreground">500+ Homes Furnished</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Why Choose Us */}
-      <section className="bg-white py-16">
+      <section className="py-16 sm:py-20 bg-card border-b border-border">
         <div className="mx-auto max-w-6xl px-4">
-          <div className="mb-10 text-center">
-            <h2 className="font-display text-2xl font-semibold text-primary md:text-3xl">
-              Why Choose Us
+          <div className="max-w-2xl mb-12">
+            <p className="text-xs font-semibold uppercase tracking-widest text-secondary mb-2">
+              The Aakash Promise
+            </p>
+            <h2 className="font-display text-2xl font-bold text-primary sm:text-3xl">
+              Furniture Built For Real Homes, Not Just Showrooms
             </h2>
-            <p className="mt-2 text-sm text-muted-foreground">The Aakash Furniture promise.</p>
+            <p className="mt-2 text-sm sm:text-base text-muted-foreground leading-relaxed">
+              Every piece in our collection is crafted with durability, comfort, and transparent
+              pricing at the forefront.
+            </p>
           </div>
-          <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { title: "Quality Furniture", desc: "Crafted to perfection" },
-              { title: "Custom Designs", desc: "Made for your space" },
-              { title: "Affordable Pricing", desc: "Value for your money" },
-              { title: `Trusted Since ${BRAND.established}`, desc: "Years of excellence" },
+              {
+                title: "Solid Wood Craftsmanship",
+                desc: "Built with seasoned Sheesham and Teak wood for lifetime structural integrity.",
+                icon: "shield",
+              },
+              {
+                title: "Custom Made-to-Measure",
+                desc: "Tailored sofa dimensions, upholstery fabrics, and wood polish to suit your layout.",
+                icon: "palette",
+              },
+              {
+                title: "Direct Showroom Value",
+                desc: "Fair, transparent pricing directly from the makers without middleman markups.",
+                icon: "tag",
+              },
+              {
+                title: `Trusted Since ${BRAND.established}`,
+                desc: "Over 6 years of committed customer service with doorstep delivery in Bhopal.",
+                icon: "award",
+              },
             ].map((feature, i) => (
               <div
                 key={i}
-                className="flex flex-col items-center text-center p-6 border border-border rounded-lg bg-background shadow-sm hover:shadow-md transition-shadow"
+                className="flex flex-col p-6 rounded-xl border border-border bg-background/50 hover:bg-background hover:border-secondary/40 hover:shadow-xs transition-all duration-200"
               >
-                <CheckCircle className="h-8 w-8 text-accent mb-3" />
-                <h3 className="font-display font-medium text-primary text-lg">{feature.title}</h3>
-                <p className="text-sm text-muted-foreground mt-1">{feature.desc}</p>
+                <div className="w-10 h-10 rounded-lg bg-stone-100 flex items-center justify-center text-secondary mb-4 font-semibold text-sm">
+                  {i + 1}
+                </div>
+                <h3 className="font-display font-bold text-foreground text-base sm:text-lg mb-1.5">
+                  {feature.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  {feature.desc}
+                </p>
               </div>
             ))}
           </div>
@@ -109,88 +160,123 @@ function Home() {
       </section>
 
       {/* Featured Categories */}
-      <section className="mx-auto max-w-6xl px-4 py-16">
-        <div className="mb-8 flex items-end justify-between">
+      <section id="categories" className="scroll-mt-20 mx-auto max-w-6xl px-4 py-16 sm:py-20">
+        <div className="mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div>
-            <h2 className="font-display text-2xl font-semibold text-primary md:text-3xl">
+            <p className="text-xs font-semibold uppercase tracking-widest text-secondary mb-2">
+              Browse By Room
+            </p>
+            <h2 className="font-display text-2xl font-bold text-primary sm:text-3xl">
               Featured Categories
             </h2>
-            <p className="mt-1 text-sm text-muted-foreground">Find what you're looking for.</p>
+            <p className="mt-1.5 text-sm text-muted-foreground">
+              Select a category to view models, dimensions, and color options.
+            </p>
           </div>
           <Link
             to="/products"
-            className="hidden text-sm font-medium text-accent hover:underline md:inline"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-secondary hover:text-amber-700 transition-colors"
           >
-            View all →
+            Explore all {categories.length} categories →
           </Link>
         </div>
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
-          {cats.map((c: any) => (
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 sm:gap-6">
+          {cats.map((c: { name: string; image: string }) => (
             <CategoryCard key={c.name} {...c} />
           ))}
         </div>
       </section>
 
       {/* Latest Products */}
-      <section className="bg-background py-16 border-t border-border">
+      <section className="bg-stone-50/50 py-16 sm:py-20 border-t border-border">
         <div className="mx-auto max-w-6xl px-4">
-          <div className="mb-8 flex items-end justify-between">
+          <div className="mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
             <div>
-              <h2 className="font-display text-2xl font-semibold text-primary md:text-3xl">
-                Latest Arrivals
+              <p className="text-xs font-semibold uppercase tracking-widest text-secondary mb-2">
+                Fresh In Catalog
+              </p>
+              <h2 className="font-display text-2xl font-bold text-primary sm:text-3xl">
+                Latest Showroom Arrivals
               </h2>
-              <p className="mt-1 text-sm text-muted-foreground">Fresh additions to our catalog.</p>
+              <p className="mt-1.5 text-sm text-muted-foreground">
+                Recently added designs. Tap any item for full specs and instant WhatsApp inquiry.
+              </p>
             </div>
             <Link
               to="/products"
-              className="hidden text-sm font-medium text-accent hover:underline md:inline"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-secondary hover:text-amber-700 transition-colors"
             >
-              View all products →
+              View all products ({products.length}) →
             </Link>
           </div>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-            {latestProducts.map((p: any) => (
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 sm:gap-6">
+            {latestProducts.map((p: Product) => (
               <ProductCard key={p.id} product={p} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* Contact strip */}
-      <section className="bg-secondary/40 py-12">
-        <div className="mx-auto grid max-w-6xl gap-6 px-4 md:grid-cols-3">
-          <div>
-            <h3 className="font-display text-lg font-semibold text-primary">Visit Our Showroom</h3>
-            <p className="mt-2 flex items-start gap-2 text-sm text-muted-foreground">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0" /> {BRAND.address}
-            </p>
-            <a
-              href="https://maps.google.com/?q=Aakash+Furniture+Bhopal"
-              target="_blank"
-              rel="noreferrer"
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
-            >
-              Get Directions <ExternalLink className="h-3 w-3" />
-            </a>
-          </div>
-          <div>
-            <h3 className="font-display text-lg font-semibold text-primary">Call Us</h3>
-            <div className="mt-2 space-y-1.5 text-sm">
-              {BRAND.phones.map((p) => (
-                <a
-                  key={p}
-                  href={`tel:${p}`}
-                  className="flex items-center gap-2 text-muted-foreground hover:text-primary"
-                >
-                  <Phone className="h-4 w-4" /> {p}
-                </a>
-              ))}
+      {/* Contact / Showroom Invitation */}
+      <section
+        id="contact"
+        className="scroll-mt-20 border-t border-border bg-stone-900 text-stone-100 py-16"
+      >
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="grid gap-10 md:grid-cols-3 items-start">
+            <div className="space-y-3">
+              <span className="text-xs font-semibold uppercase tracking-widest text-amber-400">
+                Showroom Visit
+              </span>
+              <h3 className="font-display text-2xl font-bold text-white">Visit In Person</h3>
+              <p className="flex items-start gap-2.5 text-sm text-stone-300 leading-relaxed">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+                <span>{BRAND.address}</span>
+              </p>
+              <a
+                href="https://maps.google.com/?q=Aakash+Furniture+Bhopal"
+                target="_blank"
+                rel="noreferrer"
+                className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400 hover:text-amber-300 transition-colors"
+              >
+                Open in Google Maps <ExternalLink className="h-3 w-3" />
+              </a>
             </div>
-          </div>
-          <div>
-            <h3 className="font-display text-lg font-semibold text-primary">Quick Enquiry</h3>
-            <p className="mt-2 text-sm text-muted-foreground">Reach us instantly on WhatsApp.</p>
-            <WhatsAppButton className="mt-3" />
+
+            <div className="space-y-3">
+              <span className="text-xs font-semibold uppercase tracking-widest text-amber-400">
+                Call Assistance
+              </span>
+              <h3 className="font-display text-2xl font-bold text-white">Speak With Us</h3>
+              <p className="text-sm text-stone-300">
+                Need advice on room dimensions or fabric choices? Call our showroom directly:
+              </p>
+              <div className="space-y-2 pt-1 text-sm">
+                {BRAND.phones.map((p) => (
+                  <a
+                    key={p}
+                    href={`tel:${p}`}
+                    className="flex items-center gap-2 font-medium text-stone-200 hover:text-white transition-colors"
+                  >
+                    <Phone className="h-4 w-4 text-amber-400" /> +91 {p}
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-3 rounded-2xl bg-stone-800/80 p-6 border border-stone-700/60">
+              <span className="text-xs font-semibold uppercase tracking-widest text-emerald-400">
+                Instant Chat
+              </span>
+              <h3 className="font-display text-xl font-bold text-white">Instant WhatsApp Query</h3>
+              <p className="text-xs text-stone-300 leading-relaxed">
+                Send us a photo or mention the product code. We reply with pricing, available
+                colors, and delivery timeline.
+              </p>
+              <div className="pt-2">
+                <WhatsAppButton label="Chat With Owner" size="md" className="w-full" />
+              </div>
+            </div>
           </div>
         </div>
       </section>
